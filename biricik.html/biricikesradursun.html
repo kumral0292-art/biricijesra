@@ -1,0 +1,151 @@
+Kod şu an böyle
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Esra için 🎁</title>
+
+<style>
+body{
+    background: #FFE6F2;
+    font-family: "Segoe UI", sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+button{
+    padding:12px 22px;
+    font-size:18px;
+    background:#ff4d88;
+    border:none;
+    color:white;
+    border-radius:10px;
+    position:absolute;
+    transition:0.2s;
+}
+#msg{
+    margin-top: 120px;
+    font-size:22px;
+    font-weight:600;
+    color:#d6006e;
+}
+.heart{
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:red;
+    transform:rotate(45deg);
+    animation:fly 3s linear infinite;
+    border-radius:4px;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:red;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-11px;
+    left:0;
+}
+
+.heart:after{
+    left:-11px;
+    top:0;
+}
+
+@keyframes fly {
+    0%{opacity:1;transform:translateY(0) rotate(45deg);}
+    100%{opacity:0;transform:translateY(-400px) rotate(45deg);}
+}
+
+#final{
+    display:none;
+    font-size:26px;
+    color:#d6006e;
+    font-weight:bold;
+}
+#heartsArea{
+    display:none;
+    width:100vw;height:100vh;
+    position:absolute;top:0;left:0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="msg">Hazırsan başlıyoruz Esra 💗 Tıkla bakalım </div>
+<button id="btn" onclick="nextStep()">Tıkla</button>
+
+<div id="final"></div>
+<div id="heartsArea"></div>
+
+<script>
+let step=0;
+
+function nextStep(){
+    step++;
+
+    if(step==1){
+        msg.innerText="Hadi Esram tıklasanaa";
+        moveButton();
+    }
+    else if(step==2){
+        msg.innerText="Esracım hadi seni bekliyorum ";
+        moveButton();
+    }
+    else if(step==3){
+        msg.innerText="Bütün gün seni beklerim Esracım ama hayat beklemiyor,şeyy 2026 da yolda geliyo";
+        moveButton();
+    }
+    else if(step==4){
+        btn.style.position="static";
+        btn.innerText="Devam et 💗";
+        msg.innerText="Hadi hadi neyse bas bakmıyomm🫣";
+    }
+    else if(step==5){
+        startFinal();
+    }
+}
+
+function moveButton(){
+    btn.style.left = Math.random()*70 + "vw";
+    btn.style.top = Math.random()*70 + "vh";
+}
+
+function startFinal(){
+    msg.style.display="none";
+    btn.style.display="none";
+    final.style.display="block";
+    heartsArea.style.display="block";
+
+    final.innerHTML=`
+    🌟klişe olacak ama...Herkes yeni yıla giriyor,<br>
+    ama <b>sense</b> benim yıllarıma...🌟<br><br>
+    inşallah seneye bugünü hatırlar yine gülerizz<br>
+    ve birlikte gülümseriz Esram 💗
+    `;
+
+    setInterval(createHeart,120);
+}
+
+function createHeart(){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0px";
+    heartsArea.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+}
+</script>
+
+</body>
+</html>
